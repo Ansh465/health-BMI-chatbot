@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h2 style="text-align: center; border: none;">Final Analysis</h2>
+
+        <div class="summary-card">
+            <h3 style="color: #047857; margin-top: 0;">Your Diet Plan</h3>
+            <p style="color: #065f46;">Based on your BMI of <strong>{{ session.get('bmi') }}</strong> and <strong>{{
+                    session.get('activity') }}</strong> activity level, we have customized a plan for you.</p>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+                <li>Prioritize lean proteins to support muscle maintenance.</li>
+                <li>Ensure adequate hydration (min 3L/day).</li>
+                <li>Incorporate complex carbohydrates for sustained energy.</li>
+                <li>Monitor your portion sizes to maintain your healthy weight.</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <h3>Save Your Plan</h3>
+            <p>Download a detailed PDF report of your health summary.</p>
+
+            <a href="{{ url_for('download_report') }}" class="btn"
+                style="background-color: #4f46e5; padding: 12px 24px; font-size: 1.1rem;">
+                Download PDF Report
+            </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('index') }}"
+                style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">&larr; Start New
+                Assessment</a>
+        </div>
+    </div>
+</body>
+
+</html>

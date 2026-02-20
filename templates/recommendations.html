@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendations | Strategies</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2 style="border: none; margin-bottom: 3rem;">
+            <i data-lucide="clipboard-list" style="margin-right: 0.5rem; vertical-align: middle;"></i>
+            Nutritional Strategy
+        </h2>
+
+        <div class="grid-layout">
+            <!-- Left Column: Food Essentials -->
+            <div class="card">
+                <h3>Food Essentials</h3>
+                <p>Key nutrients to focus on for your goal.</p>
+                <div style="overflow-x: auto;">
+                    <table class="nutrition-table">
+                        <thead>
+                            <tr>
+                                <th>Nutrient</th>
+                                <th>Top Sources</th>
+                                <th>Benefit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Protein</td>
+                                <td>Chicken, Lentils</td>
+                                <td>Muscle Repair</td>
+                            </tr>
+                            <tr>
+                                <td>Carbs</td>
+                                <td>Oats, Sweet Potato</td>
+                                <td>Energy</td>
+                            </tr>
+                            <tr>
+                                <td>Fats</td>
+                                <td>Avocado, Almonds</td>
+                                <td>Hormone Health</td>
+                            </tr>
+                            <tr>
+                                <td>Vit C</td>
+                                <td>Citrus, Peppers</td>
+                                <td>Immunity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Column: Chatbot -->
+            <div class="card chat-container">
+                <h3>
+                    <i data-lucide="sparkles" style="color: #fbbf24;"></i>
+                    Diet Assistant
+                </h3>
+                <div class="chat-window">
+                    <div class="message bot">
+                        Hello! I'm your AI diet assistant. Based on your profile, I can help optimize your meal plan.
+                        Ask me anything!
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" placeholder="Ask about specific foods..." style="margin-bottom: 0;">
+                    <button class="btn" style="padding: 0 1.5rem; border-radius: 12px;">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <a href="{{ url_for('summary') }}" class="btn"
+                style="background-color: var(--secondary-color); box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);">
+                <span>Final Strategy Summary</span>
+                <i data-lucide="check-circle" style="margin-left: 0.75rem;"></i>
+            </a>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
